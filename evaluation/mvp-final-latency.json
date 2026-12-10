@@ -1,0 +1,104 @@
+﻿[
+    {
+        "mode":  "cold",
+        "resident":  false,
+        "question":  "Which function checks whether a value is an ordinary JavaScript object?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "const runLoop = value =\u003e {\n\tfor (let index = 0; index \u003c 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation":  {
+                         "file_id":  3,
+                         "path":  "benchmark.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  15,
+                         "end":  19,
+                         "snippet":  "const runLoop = value =\u003e {\n\tfor (let index = 0; index \u003c 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+                     },
+        "generation_ms":  3973.69,
+        "total_ms":  4575,
+        "load_ns":  1366793000,
+        "input_tokens":  282,
+        "output_tokens":  9
+    },
+    {
+        "mode":  "warm",
+        "resident":  true,
+        "question":  "Which function checks whether a value is an ordinary JavaScript object?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "const runLoop = value =\u003e {\n\tfor (let index = 0; index \u003c 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation":  {
+                         "file_id":  3,
+                         "path":  "benchmark.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  15,
+                         "end":  19,
+                         "snippet":  "const runLoop = value =\u003e {\n\tfor (let index = 0; index \u003c 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+                     },
+        "generation_ms":  1937.43,
+        "total_ms":  1987,
+        "load_ns":  6523900,
+        "input_tokens":  282,
+        "output_tokens":  9
+    },
+    {
+        "mode":  "cold",
+        "resident":  false,
+        "question":  "How many iterations does runLoop perform per input?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "const name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+        "citation":  {
+                         "file_id":  3,
+                         "path":  "benchmark.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  7,
+                         "end":  13,
+                         "snippet":  "\t\tconst name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L7-L13"
+                     },
+        "generation_ms":  2821.06,
+        "total_ms":  2875,
+        "load_ns":  816614700,
+        "input_tokens":  289,
+        "output_tokens":  9
+    },
+    {
+        "mode":  "warm",
+        "resident":  true,
+        "question":  "How many iterations does runLoop perform per input?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "const name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+        "citation":  {
+                         "file_id":  3,
+                         "path":  "benchmark.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  7,
+                         "end":  13,
+                         "snippet":  "\t\tconst name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L7-L13"
+                     },
+        "generation_ms":  1989.91,
+        "total_ms":  2036,
+        "load_ns":  7910200,
+        "input_tokens":  289,
+        "output_tokens":  9
+    },
+    {
+        "mode":  "unsupported",
+        "resident":  false,
+        "question":  "Which SMTP host delivers password resets?",
+        "status":  "insufficient_evidence",
+        "reason":  null,
+        "answer":  null,
+        "citation":  null,
+        "generation_ms":  0,
+        "total_ms":  54,
+        "load_ns":  null,
+        "input_tokens":  null,
+        "output_tokens":  null
+    }
+]

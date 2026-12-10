@@ -1,0 +1,82 @@
+{
+  "dataset_sha256": "76aaa2c7c316e25184b5cdb967e8ec2329115d4dddeee75c53c24ddd6c82b966",
+  "summary": {},
+  "chat_outcomes": {
+    "answered": 2,
+    "insufficient_evidence": 1
+  },
+  "rows": [
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does runBenchmarks begin timing one input?",
+      "path": "benchmark.js",
+      "line": 9,
+      "symbol": "runBenchmarks",
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 15,
+          "end": 19,
+          "snippet": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 290,
+        "eval_count": 9,
+        "load_duration": 1065001600,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3299.89,
+        "retrieval_ms": 508.02
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "When can resumeNext take an item off the queue?",
+      "path": "index.js",
+      "line": 21,
+      "symbol": "resumeNext",
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const queueItem = {reject};\n\n\t\t// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 51,
+          "end": 57,
+          "snippet": "\t\tconst queueItem = {reject};\n\n\t\t// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L51-L57"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 415,
+        "eval_count": 9,
+        "load_duration": 815351300,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 4197.42,
+        "retrieval_ms": 2150.41
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which LDAP server authenticates employees?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 33.3
+      },
+      "source_ranges_checked": 2
+    }
+  ]
+}

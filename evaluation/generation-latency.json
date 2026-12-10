@@ -1,0 +1,88 @@
+﻿[
+    {
+        "mode":  "cold",
+        "resident":  false,
+        "question":  "Which function checks whether a value is an ordinary JavaScript object?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "isPlainObject",
+        "citation":  {
+                         "file_id":  5,
+                         "path":  "index.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  1,
+                         "end":  1,
+                         "snippet":  "export default function isPlainObject(value) {",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/index.js#L1-L1"
+                     },
+        "generation_ms":  2829.7,
+        "total_ms":  3172,
+        "load_ns":  795523300,
+        "input_tokens":  292,
+        "output_tokens":  15
+    },
+    {
+        "mode":  "warm",
+        "resident":  true,
+        "question":  "Which function checks whether a value is an ordinary JavaScript object?",
+        "status":  "answered",
+        "reason":  null,
+        "answer":  "isPlainObject",
+        "citation":  {
+                         "file_id":  5,
+                         "path":  "index.js",
+                         "sha":  "666df7c10035f7e26f27ec214fe5ae3173435f34",
+                         "start":  1,
+                         "end":  1,
+                         "snippet":  "export default function isPlainObject(value) {",
+                         "github_url":  "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/index.js#L1-L1"
+                     },
+        "generation_ms":  2189.32,
+        "total_ms":  2223,
+        "load_ns":  3287700,
+        "input_tokens":  292,
+        "output_tokens":  15
+    },
+    {
+        "mode":  "cold",
+        "resident":  false,
+        "question":  "How many iterations does runLoop perform per input?",
+        "status":  "sources_only",
+        "reason":  "invalid_evidence",
+        "answer":  null,
+        "citation":  null,
+        "generation_ms":  3059.85,
+        "total_ms":  3098,
+        "load_ns":  802537600,
+        "input_tokens":  299,
+        "output_tokens":  15
+    },
+    {
+        "mode":  "warm",
+        "resident":  true,
+        "question":  "How many iterations does runLoop perform per input?",
+        "status":  "sources_only",
+        "reason":  "invalid_evidence",
+        "answer":  null,
+        "citation":  null,
+        "generation_ms":  2127.15,
+        "total_ms":  2160,
+        "load_ns":  4777500,
+        "input_tokens":  299,
+        "output_tokens":  15
+    },
+    {
+        "mode":  "unsupported",
+        "resident":  false,
+        "question":  "Which SMTP host delivers password resets?",
+        "status":  "insufficient_evidence",
+        "reason":  null,
+        "answer":  null,
+        "citation":  null,
+        "generation_ms":  0,
+        "total_ms":  50,
+        "load_ns":  null,
+        "input_tokens":  null,
+        "output_tokens":  null
+    }
+]

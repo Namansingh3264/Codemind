@@ -1,0 +1,802 @@
+{
+  "dataset_sha256": "28c305b0768f60f2f6494511aecb130d8b5271c4314027ec65bae30d03a04432",
+  "summary": {},
+  "chat_outcomes": {
+    "answered": 24,
+    "insufficient_evidence": 6
+  },
+  "rows": [
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What values are rejected before the prototype is read?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 2,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const runBenchmarks = () => {\n\tfor (const value of values) {\n\t\tconst name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 5,
+          "end": 11,
+          "snippet": "const runBenchmarks = () => {\n\tfor (const value of values) {\n\t\tconst name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L5-L11"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 335,
+        "eval_count": 9,
+        "load_duration": 1324249200,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3873.51,
+        "retrieval_ms": 1889.49
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which line obtains the input object's prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 6,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "}\n\n\tconst prototype = Object.getPrototypeOf(value);\n\treturn (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);\n}",
+        "citation": {
+          "file_id": 5,
+          "path": "index.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 4,
+          "end": 8,
+          "snippet": "\t}\n\n\tconst prototype = Object.getPrototypeOf(value);\n\treturn (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);\n}",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/index.js#L4-L8"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 227,
+        "eval_count": 7,
+        "load_duration": 813787300,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2367.79,
+        "retrieval_ms": 30.33
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where is the Symbol.iterator exclusion applied?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 15,
+          "end": 19,
+          "snippet": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 278,
+        "eval_count": 9,
+        "load_duration": 821880900,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2922.87,
+        "retrieval_ms": 63.8
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "How many iterations does the benchmark perform per input?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 16,
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "answered",
+        "answer": "import {inspect} from 'node:util';\nimport {runInNewContext} from 'node:vm';\nimport isPlainObject from 'is-plain-obj';",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 1,
+          "end": 3,
+          "snippet": "import {inspect} from 'node:util';\nimport {runInNewContext} from 'node:vm';\nimport isPlainObject from 'is-plain-obj';",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L1-L3"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 240,
+        "eval_count": 9,
+        "load_duration": 817634500,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2684.7,
+        "retrieval_ms": 37.31
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which constructor stores x on the current instance?",
+      "path": "test.js",
+      "symbol": "Foo",
+      "line": 6,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "function Foo(x) {\n\tthis.x = x;\n}",
+        "citation": {
+          "file_id": 9,
+          "path": "test.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 5,
+          "end": 7,
+          "snippet": "function Foo(x) {\n\tthis.x = x;\n}",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/test.js#L5-L7"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 147,
+        "eval_count": 8,
+        "load_duration": 806486300,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 1963.03,
+        "retrieval_ms": 57.81
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the benchmark pad each display name?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 8,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "(function namedFunction() {}),",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 30,
+          "end": 30,
+          "snippet": "\t(function namedFunction() {}),",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L30-L30"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 238,
+        "eval_count": 9,
+        "load_duration": 809194200,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2428.24,
+        "retrieval_ms": 26.12
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which empty named function is included as a benchmark value?",
+      "path": "benchmark.js",
+      "symbol": "namedFunction",
+      "line": 30,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "console.timeEnd(paddedName);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 11,
+          "end": 13,
+          "snippet": "\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L11-L13"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 239,
+        "eval_count": 9,
+        "load_duration": 802069600,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2526.45,
+        "retrieval_ms": 32.29
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which benchmark routine ends the named console timer?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 11,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "console.timeEnd(paddedName);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 11,
+          "end": 13,
+          "snippet": "\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L11-L13"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 237,
+        "eval_count": 9,
+        "load_duration": 804306400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2542.11,
+        "retrieval_ms": 27.01
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the loop actually call isPlainObject on the value?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 17,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 15,
+          "end": 19,
+          "snippet": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 283,
+        "eval_count": 9,
+        "load_duration": 815805300,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3567.08,
+        "retrieval_ms": 48.13
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where is the empty ObjectConstructor test helper defined?",
+      "path": "test.js",
+      "symbol": "ObjectConstructor",
+      "line": 9,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "function ObjectConstructor() {}",
+        "citation": {
+          "file_id": 9,
+          "path": "test.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 9,
+          "end": 9,
+          "snippet": "function ObjectConstructor() {}",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/test.js#L9-L9"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 228,
+        "eval_count": 8,
+        "load_duration": 1057127800,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3392.11,
+        "retrieval_ms": 26.62
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where does the sample declare a class named Class?",
+      "path": "benchmark.js",
+      "symbol": "Class",
+      "line": 40,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "new class Class {}(),",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 40,
+          "end": 40,
+          "snippet": "\tnew class Class {}(),",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L40-L40"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 139,
+        "eval_count": 7,
+        "load_duration": 1323006100,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3417.63,
+        "retrieval_ms": 48.69
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which expression checks for a null prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 15,
+          "end": 19,
+          "snippet": "const runLoop = value => {\n\tfor (let index = 0; index < 1e8; index += 1) {\n\t\tisPlainObject(value);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L15-L19"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 278,
+        "eval_count": 8,
+        "load_duration": 1392206400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3769.15,
+        "retrieval_ms": 49.54
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where are OAuth access tokens refreshed?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 40.69
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What Redis TTL is configured?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 37.3
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which SMTP host delivers password resets?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 37.09
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function validates positive integer or infinite concurrency?",
+      "path": "index.js",
+      "symbol": "validateConcurrency",
+      "line": 145,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "if (typeof concurrency === 'object') {\n\t\t({concurrency, rejectOnClear = false} = concurrency);\n\t}\n\n\tvalidateConcurrency(concurrency);\n\n\tif (typeof rejectOnClear !== 'boolean') {",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 6,
+          "end": 12,
+          "snippet": "\tif (typeof concurrency === 'object') {\n\t\t({concurrency, rejectOnClear = false} = concurrency);\n\t}\n\n\tvalidateConcurrency(concurrency);\n\n\tif (typeof rejectOnClear !== 'boolean') {",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L6-L12"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 390,
+        "eval_count": 9,
+        "load_duration": 810613400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3669.86,
+        "retrieval_ms": 1867.13
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is activeCount decremented before another task starts?",
+      "path": "index.js",
+      "symbol": "next",
+      "line": 28,
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "answered",
+        "answer": "const simpleTask = async id => {\n\t\t\t// Lightweight task with some async work\n\t\t\tawait randomSleep(5, 15);\n\t\t\treturn id * 2;\n\t\t};",
+        "citation": {
+          "file_id": 21,
+          "path": "benchmark.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 166,
+          "end": 170,
+          "snippet": "\t\tconst simpleTask = async id => {\n\t\t\t// Lightweight task with some async work\n\t\t\tawait randomSleep(5, 15);\n\t\t\treturn id * 2;\n\t\t};",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/benchmark.js#L166-L170"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 235,
+        "eval_count": 8,
+        "load_duration": 813288100,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2945.38,
+        "retrieval_ms": 65.34
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function dequeues and runs the next item?",
+      "path": "index.js",
+      "symbol": "resumeNext",
+      "line": 23,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const resumeNext = () => {\n\t\t// Process the next queued function if we're under the concurrency limit\n\t\tif (activeCount < concurrency && queue.size > 0) {\n\t\t\tactiveCount++;\n\t\t\tqueue.dequeue().run();",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 19,
+          "end": 23,
+          "snippet": "\tconst resumeNext = () => {\n\t\t// Process the next queued function if we're under the concurrency limit\n\t\tif (activeCount < concurrency && queue.size > 0) {\n\t\t\tactiveCount++;\n\t\t\tqueue.dequeue().run();",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L19-L23"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 246,
+        "eval_count": 8,
+        "load_duration": 806661900,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2604.42,
+        "retrieval_ms": 37.67
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is queueItem enqueued to preserve its asynchronous context?",
+      "path": "index.js",
+      "symbol": "enqueue",
+      "line": 57,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 53,
+          "end": 57,
+          "snippet": "\t\t// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L53-L57"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 559,
+        "eval_count": 9,
+        "load_duration": 815700500,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 5056.79,
+        "retrieval_ms": 55.87
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function resolves the caller's promise with the running result?",
+      "path": "index.js",
+      "symbol": "run",
+      "line": 37,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "try {\n\t\t\t\t\tArray.from(iterable, (value, index) => {\n\t\t\t\t\t\tconst promise = generator(function_, value, index);\n\t\t\t\t\t\tpromises.push(promise);\n\t\t\t\t\t\treturn promise;",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 110,
+          "end": 114,
+          "snippet": "\t\t\t\ttry {\n\t\t\t\t\tArray.from(iterable, (value, index) => {\n\t\t\t\t\t\tconst promise = generator(function_, value, index);\n\t\t\t\t\t\tpromises.push(promise);\n\t\t\t\t\t\treturn promise;",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L110-L114"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 576,
+        "eval_count": 9,
+        "load_duration": 813672400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 4827.63,
+        "retrieval_ms": 41.93
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function wraps a single function with its own concurrency limiter?",
+      "path": "index.js",
+      "symbol": "limitFunction",
+      "line": 134,
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "answered",
+        "answer": "function validateConcurrency(concurrency) {\n\tif (!((Number.isInteger(concurrency) || concurrency === Number.POSITIVE_INFINITY) && concurrency > 0)) {\n\t\tthrow new TypeError('Expected `concurrency` to be a number from 1 and up');\n\t}\n}",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 144,
+          "end": 148,
+          "snippet": "function validateConcurrency(concurrency) {\n\tif (!((Number.isInteger(concurrency) || concurrency === Number.POSITIVE_INFINITY) && concurrency > 0)) {\n\t\tthrow new TypeError('Expected `concurrency` to be a number from 1 and up');\n\t}\n}",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L144-L148"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 394,
+        "eval_count": 9,
+        "load_duration": 811833400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3572.28,
+        "retrieval_ms": 57.83
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which getter reports how many items are pending in the queue?",
+      "path": "index.js",
+      "symbol": "get",
+      "line": 75,
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "answered",
+        "answer": "// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);\n\t\t}).then(run.bind(undefined, function_, resolve, arguments_)); // eslint-disable-line promise/prefer-await-to-then",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 53,
+          "end": 58,
+          "snippet": "\t\t// Queue the internal resolve function instead of the run function\n\t\t// to preserve the asynchronous execution context.\n\t\tnew Promise(internalResolve => { // eslint-disable-line promise/param-names\n\t\t\tqueueItem.run = internalResolve;\n\t\t\tqueue.enqueue(queueItem);\n\t\t}).then(run.bind(undefined, function_, resolve, arguments_)); // eslint-disable-line promise/prefer-await-to-then",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L53-L58"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 447,
+        "eval_count": 9,
+        "load_duration": 815293800,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 4275.94,
+        "retrieval_ms": 57.44
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where are remaining queued promises rejected with an abort reason?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 87,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const run = async (function_, resolve, arguments_) => {\n\t\t// Execute the function and capture the result promise\n\t\tconst result = (async () => function_(...arguments_))();\n\n\t\t// Resolve immediately with the promise (don't wait for completion)",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 32,
+          "end": 36,
+          "snippet": "\tconst run = async (function_, resolve, arguments_) => {\n\t\t// Execute the function and capture the result promise\n\t\tconst result = (async () => function_(...arguments_))();\n\n\t\t// Resolve immediately with the promise (don't wait for completion)",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L32-L36"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 455,
+        "eval_count": 9,
+        "load_duration": 811230400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 3938.84,
+        "retrieval_ms": 67.24
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which method schedules more work after changing concurrency?",
+      "path": "index.js",
+      "symbol": "set",
+      "line": 98,
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "answered",
+        "answer": "const simpleTask = async id => {\n\t\t\t// Lightweight task with some async work\n\t\t\tawait randomSleep(5, 15);\n\t\t\treturn id * 2;\n\t\t};",
+        "citation": {
+          "file_id": 21,
+          "path": "benchmark.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 166,
+          "end": 170,
+          "snippet": "\t\tconst simpleTask = async id => {\n\t\t\t// Lightweight task with some async work\n\t\t\tawait randomSleep(5, 15);\n\t\t\treturn id * 2;\n\t\t};",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/benchmark.js#L166-L170"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 195,
+        "eval_count": 8,
+        "load_duration": 816310300,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2280.87,
+        "retrieval_ms": 83.16
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where does map wait for the scheduled promises together?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 125,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "const run = async (function_, resolve, arguments_) => {\n\t\t// Execute the function and capture the result promise\n\t\tconst result = (async () => function_(...arguments_))();\n\n\t\t// Resolve immediately with the promise (don't wait for completion)",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 32,
+          "end": 36,
+          "snippet": "\tconst run = async (function_, resolve, arguments_) => {\n\t\t// Execute the function and capture the result promise\n\t\tconst result = (async () => function_(...arguments_))();\n\n\t\t// Resolve immediately with the promise (don't wait for completion)",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L32-L36"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 487,
+        "eval_count": 9,
+        "load_duration": 809297600,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 4273.83,
+        "retrieval_ms": 62.58
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is rejectOnClear checked for a boolean?",
+      "path": "index.js",
+      "symbol": "pLimit",
+      "line": 13,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "value() {\n\t\t\t\tif (!rejectOnClear) {\n\t\t\t\t\tqueue.clear();\n\t\t\t\t\treturn;\n\t\t\t\t}",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 78,
+          "end": 82,
+          "snippet": "\t\t\tvalue() {\n\t\t\t\tif (!rejectOnClear) {\n\t\t\t\t\tqueue.clear();\n\t\t\t\t\treturn;\n\t\t\t\t}",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L78-L82"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 447,
+        "eval_count": 9,
+        "load_duration": 1070784400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 4239.72,
+        "retrieval_ms": 38.64
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which wrapper forwards its rest arguments to the limited function?",
+      "path": "index.js",
+      "symbol": "limitedFunction",
+      "line": 136,
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "export function limitFunction(function_, options) {\n\tconst limit = pLimit(options);\n\n\tconst limitedFunction = (...arguments_) => limit(() => function_(...arguments_));\n\tObject.defineProperty(limitedFunction, 'clearQueue', {",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 133,
+          "end": 137,
+          "snippet": "export function limitFunction(function_, options) {\n\tconst limit = pLimit(options);\n\n\tconst limitedFunction = (...arguments_) => limit(() => function_(...arguments_));\n\tObject.defineProperty(limitedFunction, 'clearQueue', {",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L133-L137"
+        },
+        "answer_kind": "extract",
+        "prompt_eval_count": 236,
+        "eval_count": 7,
+        "load_duration": 805429400,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2734.38,
+        "retrieval_ms": 31.63
+      },
+      "source_ranges_checked": 3
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which Stripe webhook signing secret is configured?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 33.7
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "How does the Kubernetes ingress terminate TLS?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 32.85
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which MongoDB collection stores invoices?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 27.75
+      },
+      "source_ranges_checked": 2
+    }
+  ]
+}

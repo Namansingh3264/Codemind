@@ -1,0 +1,236 @@
+{
+  "snapshots": {
+    "is-plain-obj": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+    "p-limit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+  },
+  "cases": [
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What values are rejected before the prototype is read?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which line obtains the input object's prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 6
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where is the Symbol.iterator exclusion applied?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "How many iterations does the benchmark perform per input?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 16
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which constructor stores x on the current instance?",
+      "path": "test.js",
+      "symbol": "Foo",
+      "line": 6
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the benchmark pad each display name?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 8
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which empty named function is included as a benchmark value?",
+      "path": "benchmark.js",
+      "symbol": "namedFunction",
+      "line": 30
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which benchmark routine ends the named console timer?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 11
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the loop actually call isPlainObject on the value?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 17
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where is the empty ObjectConstructor test helper defined?",
+      "path": "test.js",
+      "symbol": "ObjectConstructor",
+      "line": 9
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where does the sample declare a class named Class?",
+      "path": "benchmark.js",
+      "symbol": "Class",
+      "line": 40
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which expression checks for a null prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where are OAuth access tokens refreshed?",
+      "unsupported": true
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What Redis TTL is configured?",
+      "unsupported": true
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which SMTP host delivers password resets?",
+      "unsupported": true
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function validates positive integer or infinite concurrency?",
+      "path": "index.js",
+      "symbol": "validateConcurrency",
+      "line": 145
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is activeCount decremented before another task starts?",
+      "path": "index.js",
+      "symbol": "next",
+      "line": 28
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function dequeues and runs the next item?",
+      "path": "index.js",
+      "symbol": "resumeNext",
+      "line": 23
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is queueItem enqueued to preserve its asynchronous context?",
+      "path": "index.js",
+      "symbol": "enqueue",
+      "line": 57
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function resolves the caller's promise with the running result?",
+      "path": "index.js",
+      "symbol": "run",
+      "line": 37
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function wraps a single function with its own concurrency limiter?",
+      "path": "index.js",
+      "symbol": "limitFunction",
+      "line": 134
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which getter reports how many items are pending in the queue?",
+      "path": "index.js",
+      "symbol": "get",
+      "line": 75
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where are remaining queued promises rejected with an abort reason?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 87
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which method schedules more work after changing concurrency?",
+      "path": "index.js",
+      "symbol": "set",
+      "line": 98
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where does map wait for the scheduled promises together?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 125
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is rejectOnClear checked for a boolean?",
+      "path": "index.js",
+      "symbol": "pLimit",
+      "line": 13
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which wrapper forwards its rest arguments to the limited function?",
+      "path": "index.js",
+      "symbol": "limitedFunction",
+      "line": 136
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which Stripe webhook signing secret is configured?",
+      "unsupported": true
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "How does the Kubernetes ingress terminate TLS?",
+      "unsupported": true
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which MongoDB collection stores invoices?",
+      "unsupported": true
+    }
+  ]
+}

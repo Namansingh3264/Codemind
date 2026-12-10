@@ -1,0 +1,30 @@
+{
+  "snapshots": {
+    "is-plain-obj": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+    "p-limit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb"
+  },
+  "cases": [
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "When can resumeNext take an item off the queue?",
+      "path": "index.js",
+      "line": 21,
+      "symbol": "resumeNext"
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does runBenchmarks begin timing one input?",
+      "path": "benchmark.js",
+      "line": 9,
+      "symbol": "runBenchmarks"
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which LDAP server authenticates employees?",
+      "unsupported": true
+    }
+  ]
+}

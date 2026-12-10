@@ -1,0 +1,695 @@
+{
+  "dataset_sha256": "28c305b0768f60f2f6494511aecb130d8b5271c4314027ec65bae30d03a04432",
+  "summary": {
+    "all": {
+      "fixed_dense": {
+        "n": 24,
+        "top1": 13,
+        "recall@5": 0.7917,
+        "precision@5": 0.1583,
+        "mrr@5": 0.6389
+      },
+      "semantic": {
+        "n": 24,
+        "top1": 16,
+        "recall@5": 0.9583,
+        "precision@5": 0.1917,
+        "mrr@5": 0.8056
+      },
+      "hybrid": {
+        "n": 24,
+        "top1": 18,
+        "recall@5": 0.9167,
+        "precision@5": 0.1833,
+        "mrr@5": 0.816
+      },
+      "reranked": {
+        "n": 24,
+        "top1": 17,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 0.8208
+      }
+    },
+    "held-out": {
+      "fixed_dense": {
+        "n": 8,
+        "top1": 4,
+        "recall@5": 0.875,
+        "precision@5": 0.175,
+        "mrr@5": 0.6042
+      },
+      "semantic": {
+        "n": 8,
+        "top1": 5,
+        "recall@5": 0.875,
+        "precision@5": 0.175,
+        "mrr@5": 0.75
+      },
+      "hybrid": {
+        "n": 8,
+        "top1": 5,
+        "recall@5": 0.875,
+        "precision@5": 0.175,
+        "mrr@5": 0.7188
+      },
+      "reranked": {
+        "n": 8,
+        "top1": 4,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "mrr@5": 0.6917
+      }
+    }
+  },
+  "chat_outcomes": {
+    "model_unavailable": 24,
+    "insufficient_evidence": 6
+  },
+  "rows": [
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What values are rejected before the prototype is read?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 2,
+      "ranks": {
+        "fixed_dense": 2,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2135.62,
+        "retrieval_ms": 45.63
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which line obtains the input object's prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 6,
+      "ranks": {
+        "fixed_dense": 2,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2037.02,
+        "retrieval_ms": 29.09
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where is the Symbol.iterator exclusion applied?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2036.97,
+        "retrieval_ms": 31.6
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "How many iterations does the benchmark perform per input?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 16,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2053.82,
+        "retrieval_ms": 39.84
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which constructor stores x on the current instance?",
+      "path": "test.js",
+      "symbol": "Foo",
+      "line": 6,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2038.18,
+        "retrieval_ms": 22.58
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the benchmark pad each display name?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 8,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2037.9,
+        "retrieval_ms": 20.59
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which empty named function is included as a benchmark value?",
+      "path": "benchmark.js",
+      "symbol": "namedFunction",
+      "line": 30,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2037.41,
+        "retrieval_ms": 26.12
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Which benchmark routine ends the named console timer?",
+      "path": "benchmark.js",
+      "symbol": "runBenchmarks",
+      "line": 11,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 2,
+        "hybrid": 2,
+        "reranked": 2
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2044.18,
+        "retrieval_ms": 22.96
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does the loop actually call isPlainObject on the value?",
+      "path": "benchmark.js",
+      "symbol": "runLoop",
+      "line": 17,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 2
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2028.51,
+        "retrieval_ms": 21.45
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where is the empty ObjectConstructor test helper defined?",
+      "path": "test.js",
+      "symbol": "ObjectConstructor",
+      "line": 9,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2046.05,
+        "retrieval_ms": 33.84
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where does the sample declare a class named Class?",
+      "path": "benchmark.js",
+      "symbol": "Class",
+      "line": 40,
+      "ranks": {
+        "fixed_dense": null,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2044.24,
+        "retrieval_ms": 21.17
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which expression checks for a null prototype?",
+      "path": "index.js",
+      "symbol": "isPlainObject",
+      "line": 7,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2033.16,
+        "retrieval_ms": 19.76
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "Where are OAuth access tokens refreshed?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 20.12
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "development",
+      "question": "What Redis TTL is configured?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 20.12
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Which SMTP host delivers password resets?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 26.57
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function validates positive integer or infinite concurrency?",
+      "path": "index.js",
+      "symbol": "validateConcurrency",
+      "line": 145,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2049.79,
+        "retrieval_ms": 30.9
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is activeCount decremented before another task starts?",
+      "path": "index.js",
+      "symbol": "next",
+      "line": 28,
+      "ranks": {
+        "fixed_dense": null,
+        "semantic": 3,
+        "hybrid": null,
+        "reranked": 3
+      },
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2026.32,
+        "retrieval_ms": 38.21
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function dequeues and runs the next item?",
+      "path": "index.js",
+      "symbol": "resumeNext",
+      "line": 23,
+      "ranks": {
+        "fixed_dense": 4,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2034.06,
+        "retrieval_ms": 32.89
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is queueItem enqueued to preserve its asynchronous context?",
+      "path": "index.js",
+      "symbol": "enqueue",
+      "line": 57,
+      "ranks": {
+        "fixed_dense": 2,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2050.12,
+        "retrieval_ms": 32.27
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which function resolves the caller's promise with the running result?",
+      "path": "index.js",
+      "symbol": "run",
+      "line": 37,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2065.24,
+        "retrieval_ms": 36.31
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which function wraps a single function with its own concurrency limiter?",
+      "path": "index.js",
+      "symbol": "limitFunction",
+      "line": 134,
+      "ranks": {
+        "fixed_dense": 4,
+        "semantic": 2,
+        "hybrid": null,
+        "reranked": 5
+      },
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2046.02,
+        "retrieval_ms": 32.66
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which getter reports how many items are pending in the queue?",
+      "path": "index.js",
+      "symbol": "get",
+      "line": 75,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 1,
+        "hybrid": 3,
+        "reranked": 1
+      },
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2058.5,
+        "retrieval_ms": 31.41
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where are remaining queued promises rejected with an abort reason?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 87,
+      "ranks": {
+        "fixed_dense": null,
+        "semantic": 2,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2039.2,
+        "retrieval_ms": 34.91
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which method schedules more work after changing concurrency?",
+      "path": "index.js",
+      "symbol": "set",
+      "line": 98,
+      "ranks": {
+        "fixed_dense": null,
+        "semantic": null,
+        "hybrid": 4,
+        "reranked": 3
+      },
+      "context_has_labeled_line": false,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2056.0,
+        "retrieval_ms": 30.85
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where does map wait for the scheduled promises together?",
+      "path": "index.js",
+      "symbol": "value",
+      "line": 125,
+      "ranks": {
+        "fixed_dense": null,
+        "semantic": 2,
+        "hybrid": 1,
+        "reranked": 3
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2034.16,
+        "retrieval_ms": 39.29
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Where is rejectOnClear checked for a boolean?",
+      "path": "index.js",
+      "symbol": "pLimit",
+      "line": 13,
+      "ranks": {
+        "fixed_dense": 1,
+        "semantic": 2,
+        "hybrid": 1,
+        "reranked": 1
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2034.43,
+        "retrieval_ms": 25.99
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which wrapper forwards its rest arguments to the limited function?",
+      "path": "index.js",
+      "symbol": "limitedFunction",
+      "line": 136,
+      "ranks": {
+        "fixed_dense": 3,
+        "semantic": 2,
+        "hybrid": 2,
+        "reranked": 2
+      },
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "sources_only",
+        "reason": "model_unavailable",
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2050.97,
+        "retrieval_ms": 38.05
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "Which Stripe webhook signing secret is configured?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 25.24
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "development",
+      "question": "How does the Kubernetes ingress terminate TLS?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 24.53
+      },
+      "source_ranges_checked": 2
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which MongoDB collection stores invoices?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 22.84
+      },
+      "source_ranges_checked": 2
+    }
+  ]
+}

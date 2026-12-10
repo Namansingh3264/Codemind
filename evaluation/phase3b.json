@@ -1,0 +1,11 @@
+{
+  "repository": "sindresorhus/is-plain-obj",
+  "commit": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+  "cases": [
+    {"query":"isPlainObject","expected":"isPlainObject","path":"index.js","lines":[1,1]},
+    {"query":"prototype","expected":"isPlainObject","path":"index.js","lines":[6,7]},
+    {"query":"Which function checks whether a value is an ordinary JavaScript object?","expected":"isPlainObject","path":"index.js","lines":[1,7]},
+    {"query":"Where does the benchmark call the same predicate one hundred million times for one input?","expected":"runLoop","path":"benchmark.js","lines":[15,19]},
+    {"query":"Which function formats a padded label and times each benchmark input separately?","expected":"runBenchmarks","path":"benchmark.js","lines":[5,12]}
+  ]
+}
