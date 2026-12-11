@@ -2,6 +2,19 @@
 
 CodeMind lets you follow a search result or a chat citation back to the exact lines of a public GitHub repository on your Windows laptop. Pick an indexed commit, ask about a symbol, inspect the retrieved code, and reopen the conversation later. Repository contents, models, code search and evaluation stay on the laptop. Additional spending is ₹0.
 
+## Hosted preview and local workspace
+
+[Open the Vercel preview](https://codemind-repository-workspace.vercel.app/). Follow the public example's citation to the exact GitHub commit and source line. The hosted page accepts no credentials and makes no API calls to your computer. Authentication, indexing, search, chat and saved history run in the local workspace.
+
+The Vercel project builds only `frontend/` with `npm run build -- --mode hosted` and serves `dist/`. The normal `npm run build` produces the full local client. To repeat the deployment from a checkout, run the following with the Vercel CLI authenticated to the project owner:
+
+```powershell
+vercel link --project codemind-repository-workspace --scope naman-singhs-projects-cc0aeb9d
+vercel deploy --prod
+```
+
+FastAPI shares a persistent SQLite file with a long-running indexing worker. Ollama loads installed model weights on loopback. A static frontend build supplies none of those processes or durable storage. The release uses the existing Vercel account and installed model. No additional paid service or public Ollama endpoint is required.
+
 ## Start the existing workspace
 
 ```powershell
@@ -63,7 +76,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\serve-ollama.ps1
 
 Generation uses one CPU request at a time, a 1,024-token context, up to 128 output tokens and a 20-second deadline. Ollama listens on loopback with cloud features disabled. Its model directory is under `.local`. The app releases the model after each response. Two short excerpts are a practical limit for this setting.
 
-Chat displays **model-selected source excerpts**. Ollama selects a numbered line or abstains. CodeMind builds the excerpt and link from the indexed snapshot, including up to two preceding and four following lines. It discards unexpected model-authored fields. Read the excerpt to check its relevance. Reliable free-form explanatory generation remains limited on this model. [Measured support review](evaluation/RESULTS.md#final-evidence-first-mvp)
+Chat displays **model-selected source excerpts**. Ollama selects a numbered line or abstains. CodeMind builds the excerpt and link from the indexed snapshot, preserving the complete candidate when it fits within ten lines. It discards unexpected model-authored fields. Identifier, term and operation checks can reject a verified quote when its contents offer too little evidence. Read accepted excerpts to check their relevance. Reliable free-form explanatory generation remains limited on this model. [Measured support review](evaluation/RESULTS.md#final-evidence-first-mvp)
 
 To repeat only the live cold/warm and unsupported checks on the existing demo account:
 
@@ -101,7 +114,7 @@ flowchart LR
   History --> Browser
 ```
 
-The indexing worker publishes immutable files and symbols. The API prepares missing vectors in batches on semantic access and caches them per repository, input hash and model revision. Chat reads up to ten hybrid candidates, favors exact symbol mentions, and assembles at most two bounded excerpts. Each turn streams evidence before invoking the model.
+The indexing worker publishes immutable files and symbols. The API prepares missing vectors in batches on semantic access and caches them per repository, input hash and model revision. Chat reads up to ten hybrid candidates, favors exact symbol mentions, and assembles at most two bounded excerpts. Each turn streams evidence before invoking the model on the strongest candidate. Implementation signals help distinguish operations such as increment and decrement. Weakly supported model selections abstain.
 
 | Component | Implementation and engineering decision |
 |---|---|

@@ -10,6 +10,8 @@ import time
 
 import httpx
 
+from .support import supported
+
 MODEL = "qwen2.5-coder:0.5b"
 URL = "http://127.0.0.1:11434/api/chat"
 DEADLINE = 20
@@ -111,13 +113,16 @@ async def generate(question, sources, previous, make_link):
         if choice:
             s,offset,line = lines[choice-1]
             body = s["snippet"].split("\n")
-            first,last = max(0,offset-2),min(len(body),offset+5)
+            first,last = (0,len(body)) if len(body)<=10 else (max(0,offset-2),min(len(body),offset+5))
             snippet = "\n".join(body[first:last])
             start,end = s["start"]+first,s["start"]+last-1
             citation = {**s,"start":start,"end":end,"snippet":snippet,
                         "github_url":make_link(s["path"],start,end)}
-            result = validated({"answer":snippet,"source":1,"quote":snippet},[citation],make_link)
-            result["answer_kind"] = "extract"
+            if supported(question, snippet):
+                result = validated({"answer":snippet,"source":1,"quote":snippet},[citation],make_link)
+                result["answer_kind"] = "extract"
+            else:
+                result = {"status":"insufficient_evidence"}
         else:
             result = {"status":"insufficient_evidence"}
     except (TimeoutError, httpx.TimeoutException):

@@ -103,7 +103,7 @@ export function Workspace({base}:{base:string}) {
     {s.path} · L{s.start}–{s.end}</button>}
   const currentFile=files.find(f=>f.id===source?.file_id)
   return <div className="workspace">
-    <aside><h2>Snapshot files</h2><FileTree files={files} open={id=>void inspect(id)}/>
+    <aside><h2>Snapshot files</h2>{info && !files.length && <p>No indexed files.</p>}<div className="tree"><FileTree files={files} open={id=>void inspect(id)}/></div>
       <h2>Conversations</h2>{list.map(c=><button className="row" disabled={busy} key={c.id} onClick={()=>void load(c.id)}>{c.title}</button>)}
       <button className="quiet" disabled={busy} onClick={()=>{++chatSeq.current;setCid(undefined);setTurns([]);setSources([]);setScope(undefined);setQuestion('');setTab('Chat')}}>New conversation</button></aside>
     <section><nav aria-label="Workspace views">{['Overview','Search','Chat','Explorer'].map(t=>
@@ -117,7 +117,7 @@ export function Workspace({base}:{base:string}) {
         <h3>Manifests</h3>{info.manifests.length?info.manifests.map(f=><button className="row" key={f.id} onClick={()=>inspect(f.id)}>{f.path}</button>):<p>None indexed.</p>}
         <h3>Package entry points</h3>{info.entrypoints.length?info.entrypoints.map(e=><button className="row" key={e.key} onClick={()=>inspect(e.file.id)}>{e.key} → {e.file.path}</button>):<p>No simple file entry found in the indexed package manifest.</p>}
         <h3>Declared npm runtime dependencies</h3><p>{info.dependencies.join(', ')||'None identified.'}</p>
-        <h3>Test files by filename</h3>{info.test_files.map(f=><button key={f.id} className="row" onClick={()=>inspect(f.id)}>{f.path}</button>)}</>:<p>Loading snapshot…</p>)}
+        <h3>Test files by filename</h3>{!info.test_files.length && <p>None indexed.</p>}{info.test_files.map(f=><button key={f.id} className="row" onClick={()=>inspect(f.id)}>{f.path}</button>)}</>:<p>Loading snapshot…</p>)}
       {tab==='Search'&&<SymbolSearch endpoint={'/api/v1'+base+'/symbols'} open={inspect}/>}
       {tab==='Chat'&&<><h2>Ask about this snapshot</h2>{turns.map(t=><article key={t.request_id}>
         <h3>{t.question}</h3><p>{t.status==='answered'?(t.answer_kind==='extract'?'Model-selected source excerpt':t.answer):t.status==='insufficient_evidence'?'Insufficient evidence in the indexed source.':reasons[t.reason??'']??'Only retrieved sources are available.'}</p>
@@ -125,7 +125,7 @@ export function Workspace({base}:{base:string}) {
         <button className="quiet" onClick={()=>setSources(t.sources)}>Show retrieved sources</button></article>)}
         <form onSubmit={e=>{e.preventDefault();void ask()}}>
           {scope&&<p>Selected {files.find(f=>f.id===scope.file_id)?.path} · L{scope.start}–{scope.end} <button type="button" className="quiet" onClick={()=>setScope(undefined)}>Clear</button></p>}
-          <label>Question<textarea required maxLength={256} value={question} onChange={e=>setQuestion(e.target.value)}/></label>
+          <label>Question<textarea placeholder="Ask a question about the indexed source" required maxLength={256} value={question} onChange={e=>setQuestion(e.target.value)}/></label>
           <button disabled={busy||!question.trim()}>Ask CodeMind</button>{busy&&<button type="button" className="quiet" onClick={()=>request.current?.abort()}>Cancel</button>}
         </form>{busy&&<p role="status">{sources.length?'Sources ready. Waiting for local generation…':'Retrieving source lines…'}</p>}</>}
       {tab==='Explorer'&&<><h2>{source?.path??'Code explorer'}</h2>{source&&currentFile?<><p>

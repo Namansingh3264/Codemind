@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from . import generation, keyword
 from .db import connect
+from .support import operation_patterns, terms as code_terms
 
 
 class Selection(BaseModel):
@@ -137,26 +138,53 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             hits = hybrid(repo, version, who, query, 0, 10, 20, False)["hits"]
             identifiers = set(re.findall(r"\w+",query.casefold()))
             hits.sort(key=lambda h: h["name"].casefold() not in identifiers)
+            named = set()
             spans = []
             for h in hits:
                 first, last = h.get("symbol_start_line",h["start_line"]), h.get("symbol_end_line",h["end_line"])
                 if last-first > 18 and h["lexical_rank"]:
                     first = max(first,h["start_line"]-2)
-                spans.append((h["file_id"],first,min(last,first+18)))
+                span = (h["file_id"],first,min(last,first+18))
+                spans.append(span)
+                if h["name"].casefold() in identifiers:
+                    named.add(span)
             terms = set(re.findall(r"[a-z0-9]+",query.lower())) - STOP
             with connect() as db:
                 fallback = keyword.source_windows(db,version,terms)
-            if not any(h["lexical_rank"] for h in hits) or terms & {"readme","install","configuration","package","dependencies","license"}:
+            documentation = terms & {"readme","install","configuration","package","dependencies","license"}
+            if documentation:
+                named.clear()
+            if not any(h["lexical_rank"] for h in hits) or documentation:
                 spans = fallback + spans
             else:
                 spans += fallback
         sources, budget = [], 1500
+        candidates = []
+        seen = set()
+        anchors = code_terms(body.question)
+        patterns = operation_patterns(body.question)
         for file_id, start, end in spans:
-            if len(sources) >= 2:
-                break
+            if not body.selection and (file_id,start,end) in seen:
+                continue
+            seen.add((file_id,start,end))
             excerpt = source(repo, version, file_id, who, start, min(end, start+39))
+            raw = excerpt["snippet"].split("\n")
+            if body.selection:
+                focus = 0
+                score = 0
+            else:
+                matches = [len(code_terms(line) & anchors) + 3 * sum(bool(re.search(p, line)) for p in patterns) for line in raw]
+                focus = max(range(len(raw)), key=matches.__getitem__)
+                score = matches[focus] + (4 if (file_id,start,end) in named else 0)
+            first = min(max(0, focus - 3), max(0, len(raw) - 10))
+            window = raw[first:first+10] if not body.selection else raw
+            candidates.append((score, file_id, start+first, window))
+        candidates.sort(key=lambda item: -item[0])
+        for _, file_id, start, window in candidates:
+            if len(sources) == 2:
+                break
             lines, used = [], 0
-            for line in excerpt["snippet"].split("\n"):
+            for line in window:
                 if used + len(line.encode()) + 1 > (min(950,budget) if not body.selection else budget):
                     break
                 lines.append(line)
@@ -164,7 +192,7 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             if not lines or not any(s.strip() for s in lines):
                 continue
             clipped = source(repo, version, file_id, who, start, start+len(lines)-1)
-            if not any((s["file_id"], s["start"], s["end"]) == (file_id, start, clipped["end"]) for s in sources):
+            if not any(s["file_id"] == file_id and s["start"] <= start and s["end"] >= clipped["end"] for s in sources):
                 sources.append({"file_id": file_id, **clipped})
                 budget -= used
         return sources
@@ -205,7 +233,7 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             else:
                 relevant = body.selection or addresses(body.question, sources) or (
                     previous and re.search(r"\b(it|that|this|those|they)\b",body.question,re.I) and addresses(previous,sources))
-                outcome = await generation.generate(body.question, sources if relevant else [], previous,
+                outcome = await generation.generate(body.question, sources[:1] if relevant else [], previous,
                     lambda path,start,end: permalink(space["name"],sha,path,start,end))
                 result = {**outcome,"sources":sources,"retrieval_ms":retrieval_ms}
                 with connect(write=True) as db:

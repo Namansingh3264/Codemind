@@ -173,3 +173,16 @@ def test_concurrent_duplicate_is_replayable(account,monkeypatch):
     assert owner.get(url).json()==[saved]
 
 
+
+def test_support_rejects_wrong_identifier_and_partial_word_matches():
+    from app.support import supported
+
+    assert not supported("Where is client.refreshToken called?", "return client.accessToken")
+    assert not supported("Where is the cache cleared?", "return cacheable")
+    assert supported("Which line calls client.refreshToken?", "await client.refreshToken()")
+
+def test_counter_direction_requires_matching_operation():
+    from app.support import supported
+
+    assert not supported("Where is pendingCount decremented?", "pendingCount++;")
+    assert supported("Where is pendingCount decremented?", "pendingCount--;")

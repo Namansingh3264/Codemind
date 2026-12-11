@@ -1,4 +1,6 @@
-# CodeMind local MVP handoff
+# CodeMind release status
+
+The public frontend preview is deployed on Vercel. The full workspace runs locally. See the [deployment and launch instructions](README.md) and [current answer-quality measurements](evaluation/RESULTS.md#deployment-release).
 
 The Windows workspace is operational at http://127.0.0.1:8000/. Local retrieval, snapshot browsing and chat history are ready to demonstrate. Chat offers source excerpts. Reliable explanatory generation remains unsolved under the installed CPU model and memory budget.
 
@@ -10,7 +12,7 @@ The Windows workspace is operational at http://127.0.0.1:8000/. Local retrieval,
 - Model selection of bounded source spans, adjacent implementation context and an explicit extract label. The server builds answer text and citations. Rejected or unavailable model output leaves retrieved sources available.
 - Added filtering for quoted JSON credential keys. New imports and reindexes use a new filter profile. Previously saved immutable versions preserve their original contents. Repository text renders as escaped React content. Archive paths and ownership checks run before serving source.
 
-## Verification in this run
+## Historical local MVP verification
 
 | Command or workflow | Observed |
 |---|---|

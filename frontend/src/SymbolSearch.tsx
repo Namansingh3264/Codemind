@@ -49,13 +49,13 @@ export function SymbolSearch({endpoint,open}:{endpoint:string,open:(id:number,st
     void search(0)
   }
   return <section aria-label="Symbol search">
-    <form className="import" onSubmit={submit}>
+    <h2>Search this snapshot</h2><form className="import" onSubmit={submit}>
       <label>Search mode<select value={mode} disabled={pending} onChange={event=>{
         setMode(event.target.value);setResults(null);setMore(false);setError('');setFallback(false)
       }}><option value="exact">Exact symbol name</option><option value="keyword">Ranked keywords</option><option value="semantic">Semantic search</option><option value="hybrid">Hybrid search</option></select></label>
       <label>{mode==='exact'?'Exact symbol name':mode==='keyword'?'Keywords in name or source':'Describe the code'}<input value={name} required disabled={pending} spellCheck={false}
         onChange={event=>{setName(event.target.value);setResults(null);setMore(false);setFallback(false)}}/></label>
-      <button disabled={pending || !name}>Search symbols</button>
+      <button disabled={pending || !name}>{pending?'Searching...':'Search symbols'}</button>
       <details><summary>Search filters</summary><fieldset disabled={pending} className="selection">
         <label>Language<select value={filters.language} onChange={e=>filter('language',e.target.value)}>
           <option value="">Any language</option>{['Python','JavaScript','TypeScript'].map(l=><option key={l}>{l}</option>)}</select></label>

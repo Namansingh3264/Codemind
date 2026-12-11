@@ -1,5 +1,28 @@
 # Local evaluation · December 10, 2026
 
+## Deployment release
+
+The installed local Qwen model ran on CPU against restored copies of both pinned snapshots. No new model was downloaded. These are new measurements of the release code. Earlier sections below record historical runs.
+
+| Measure | Historical MVP | Deployment release |
+|---|---:|---:|
+| Frozen answerable questions with labeled line in assembled context | 19/24 | 21/24 |
+| Frozen extracts fully supporting the question, reviewed against the returned text | 8/24 | 12/24 |
+| Fully supported among extracts actually returned | 8/24 | 12/16 |
+| Answerable questions receiving an abstention | 0/24 | 8/24 |
+| Unsupported questions receiving an abstention | 6/6 | 6/6 |
+| Additional answerable questions fully supported | 0/2 | 2/2 |
+
+The context builder ranks bounded source windows using identifier components, exact symbol names and implementation signals. It streams up to two windows and sends the strongest to Ollama. Short excerpts retain their surrounding implementation. After the model selects a line, the server checks the excerpt against question terms, explicitly named identifiers and recognized operations. These checks are lexical heuristics. They can reject paraphrases or accept an irrelevant mention. The server continues constructing the answer and link from immutable indexed text.
+
+**Review of the 16 frozen extracts.** Cases 2, 3, 6, 8, 10, 12, 16, 17, 19, 20, 26 and 27 fully showed the requested behavior. Cases 21 and 23 provided relevant documentation but omitted the implementation. Case 9 returned the predicate definition instead of its loop call site. Case 25 returned error handling instead of the point where map waits for all promises. The other eight answerable questions abstained. All 76 evidence and citation ranges matched the pinned SHA, path, exact source lines and GitHub link.
+
+The additional timing and queue-condition questions both returned the relevant function bodies. The LDAP question abstained. All eight ranges matched. These small question sets were available during development and cover two JavaScript packages. The results measure extractive answers on those snapshots, and do not establish accuracy on unfamiliar repositories.
+
+**Reproduction.** Run the two generation-only evaluation commands at the end of this document with the existing model serving on loopback. The evaluator copies the database and denies external socket connections. Per-turn outputs remain local. This release also passed 14 focused workspace tests, the TypeScript/Vite production build, the existing browser smoke workflow against a fresh temporary database, and a signed-out browser check of the production preview. The browser smoke's selected-lines question abstained and its retrieved citations still opened at the expected lines. The public preview contains a fixed public citation and requires no backend.
+
+
+
 Windows x64, Intel Core i3-1215U, CPU ONNX Runtime. The service used the local SQLite snapshots and pinned model files. The measured default is **hybrid search, reranking off**.
 
 Release checks passed on the native Windows build: 51 pytest cases, TypeScript checking, Vite production build, Python dependency consistency, and the Chrome portfolio workflow. Tests cover authentication and version isolation, parser spans, fallback windows, search filters, citations, chat history, concurrent retries, unavailable models, low memory and the generation deadline.
@@ -29,7 +52,7 @@ The frozen dataset contains 24 answerable questions with one labeled symbol, fil
 | AST symbols, hybrid | **18** | .9167 | .1833 | .8160 | **5** | .7188 |
 | AST symbols, hybrid + reranker | 17 | **1.0000** | **.2000** | **.8208** | 4 | .6917 |
 
-Fixed windows score a hit when the returned path and interval contain the gold line. Symbol modes also require the expected symbol name. With one gold target per question, Precision@5 has a ceiling of 0.2. The fixed-window representation contains a path and source. The AST representation additionally includes the symbol name, so their difference covers both chunk boundaries and symbol metadata. [Dataset](mvp.json) · [Per-question ranks and timings](mvp-observed.json)
+Fixed windows score a hit when the returned path and interval contain the gold line. Symbol modes also require the expected symbol name. With one gold target per question, Precision@5 has a ceiling of 0.2. The fixed-window representation contains a path and source. The AST representation additionally includes the symbol name, so their difference covers both chunk boundaries and symbol metadata. [Dataset](mvp.json) · Per-question ranks and timings (historical local artifact: mvp-observed.json)
 
 Reranking improved four target ranks within the top five, worsened two and left 18 unchanged. For example, the `next` function that decrements the active count moved from outside the top five to third. The benchmark predicate-call question fell from first to second, and the `map` question that waits for scheduled promises fell from first to third. Reranking can help someone reviewing several candidates. Hybrid alone gave the best first-result count at the lower measured latency.
 
@@ -49,7 +72,7 @@ The pinned Qwen2.5-Coder 0.5B Q4_K_M model ran on CPU through Ollama 0.40.21. Th
 
 **Answer contract.** The model selects a numbered source line and copies a short identifier or expression. The server verifies that the answer occurs in that line and constructs the citation from the stored snapshot. A mismatch yields sources only. The earlier model-copied quote could exhaust the token budget. The numbered-line scheme avoids copying long quotes. Extractive mode provides candidate code, and can still select the wrong code for a question.
 
-**Frozen dataset.** Of 24 answerable questions, 5 returned extracts and 19 returned sources only after evidence validation failed. All 6 unsupported questions returned insufficient evidence. All 65 returned evidence and citation ranges matched the snapshot checks. Median generation-attempt latency across the 24 answerable questions, including rejected output, was 2.98 s. [Per-turn model output, tokens and timings](generation-observed.json)
+**Frozen dataset.** Of 24 answerable questions, 5 returned extracts and 19 returned sources only after evidence validation failed. All 6 unsupported questions returned insufficient evidence. All 65 returned evidence and citation ranges matched the snapshot checks. Median generation-attempt latency across the 24 answerable questions, including rejected output, was 2.98 s. Per-turn model output, tokens and timings (historical local artifact: generation-observed.json)
 
 | Question target | Extract | Review against cited line and indexed implementation |
 |---|---|---|
@@ -61,7 +84,7 @@ The pinned Qwen2.5-Coder 0.5B Q4_K_M model ran on CPU through Ollama 0.40.21. Th
 
 Under a strict rubric requiring the answer to address the question **and** the cited line alone to demonstrate the requested behavior, **0/5** passed. Two names were correct when checked against neighboring code. The other three answers missed the target.
 
-**Live repeat.** Each cold call started with unloaded weights. Each warm call followed an explicit preload with the same CPU options. Residency was checked through Ollama before timing. Times below include retrieval and localhost response handling. Two questions per condition demonstrate latency on this laptop and do not establish a distribution. [Repeat measurements](generation-latency-repeat.json) and [previous measurements](generation-latency.json)
+**Live repeat.** Each cold call started with unloaded weights. Each warm call followed an explicit preload with the same CPU options. Residency was checked through Ollama before timing. Times below include retrieval and localhost response handling. Two questions per condition demonstrate latency on this laptop and do not establish a distribution. Repeat measurements (historical local artifact: generation-latency-repeat.json) and previous measurements (historical local artifact: generation-latency.json)
 
 | Live question | Cold | Warm | Observed outcome |
 |---|---:|---:|---|
@@ -77,7 +100,7 @@ Qwen2.5-Coder 0.5B Q4_K_M (digest 4ff64a7f502a), portable Ollama 0.40.21, CPU, t
 
 **Diagnosis and outcome.** Hybrid retrieval historically found the target symbol first on 18/24 cases. In both the previous and current chat evaluations only 19/24 assembled contexts contained the labeled line. The implementation now considers ten candidates, prioritizes exact symbol mentions and reserves space for the second excerpt. With the old copying prompt, only 5/24 returned extracts, and 0/5 fully demonstrated the requested behavior. The current model selects a line or abstains. The server alone constructs and validates the neighboring source range. This prevents invented model prose and keeps declaration and body together for short definitions. A model can still select the wrong implementation.
 
-**Frozen results.** All 24 answerable cases returned extracts; zero returned sources-only. Six of six unsupported cases abstained. All 84 source ranges matched snapshot bytes and pinned URLs. Reviewing the returned extract alone, **8/24** fully supported the requested answer, three were partially relevant and 13 missed it. Median generation-attempt time was 3.405 s. No free-form explanations were produced or scored. Increased extract coverage includes wrong selections. [Frozen per-turn evidence and usage](mvp-final.json)
+**Frozen results.** All 24 answerable cases returned extracts; zero returned sources-only. Six of six unsupported cases abstained. All 84 source ranges matched snapshot bytes and pinned URLs. Reviewing the returned extract alone, **8/24** fully supported the requested answer, three were partially relevant and 13 missed it. Median generation-attempt time was 3.405 s. No free-form explanations were produced or scored. Increased extract coverage includes wrong selections. Frozen per-turn evidence and usage (historical local artifact: mvp-final.json)
 
 | # | Question | Returned range | Review |
 |---:|---|---|---|
@@ -112,9 +135,9 @@ Qwen2.5-Coder 0.5B Q4_K_M (digest 4ff64a7f502a), portable Ollama 0.40.21, CPU, t
 | 29 | How does the Kubernetes ingress terminate TLS? | None | Correct abstention. |
 | 30 | Which MongoDB collection stores invoices? | None | Correct abstention. |
 
-**Additional held-out questions.** These three questions were written after the selection implementation and before running it. Both answerable cases included the gold line in the assembled sources. The selected runBenchmarks excerpt showed runLoop (wrong routine), and the resumeNext excerpt showed enqueue rather than the condition for dequeueing. Neither fully supported the answer. The unsupported LDAP question correctly abstained. All eight ranges matched. [Inputs](held-out-extra.json) and [observations](extra-final.json)
+**Additional held-out questions.** These three questions were written after the selection implementation and before running it. Both answerable cases included the gold line in the assembled sources. The selected runBenchmarks excerpt showed runLoop (wrong routine), and the resumeNext excerpt showed enqueue rather than the condition for dequeueing. Neither fully supported the answer. The unsupported LDAP question correctly abstained. All eight ranges matched. [Inputs](held-out-extra.json) and observations (historical local artifact: extra-final.json)
 
-**Live latency.** Elapsed time covers the authenticated message request, retrieval, inference, validation and response decoding. Model load or preload is excluded from warm timing only. Residency was checked before each call. Each value is one observation. For the ordinary-object question the returned loop calls the expected symbol but does not show its test. For the iteration question the returned timing routine omits the loop bound. Opening broader sources remains important. [Timings, outputs and residency](mvp-final-latency.json)
+**Live latency.** Elapsed time covers the authenticated message request, retrieval, inference, validation and response decoding. Model load or preload is excluded from warm timing only. Residency was checked before each call. Each value is one observation. For the ordinary-object question the returned loop calls the expected symbol but does not show its test. For the iteration question the returned timing routine omits the loop bound. Opening broader sources remains important. Timings, outputs and residency (historical local artifact: mvp-final-latency.json)
 
 | Question | Cold | Warm |
 |---|---:|---:|
