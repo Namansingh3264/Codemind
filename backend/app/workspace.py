@@ -11,9 +11,9 @@ from fastapi import HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 
-from . import generation, keyword
+from . import explanation, generation, keyword, python_facts
 from .db import connect
-from .support import operation_patterns, terms as code_terms
+from .support import operation_patterns, retrieval_query, terms as code_terms
 
 
 class Selection(BaseModel):
@@ -135,20 +135,22 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             query = body.question
             if previous and re.search(r"\b(it|that|this|those|they)\b", query, re.I):
                 query = (query + " " + previous)[:256]
-            hits = hybrid(repo, version, who, query, 0, 10, 20, False)["hits"]
+            expanded = retrieval_query(query)
+            hits = hybrid(repo, version, who, expanded, 0, 10, 20, False)["hits"]
             identifiers = set(re.findall(r"\w+",query.casefold()))
             hits.sort(key=lambda h: h["name"].casefold() not in identifiers)
-            named = set()
+            named = {}
             spans = []
             for h in hits:
                 first, last = h.get("symbol_start_line",h["start_line"]), h.get("symbol_end_line",h["end_line"])
-                if last-first > 18 and h["lexical_rank"]:
-                    first = max(first,h["start_line"]-2)
-                span = (h["file_id"],first,min(last,first+18))
+                # Inspect the lexical match and its body, even when it occurs deep in a symbol.
+                if last-first >= 180:
+                    first = max(first, h["start_line"]-60)
+                span = (h["file_id"],first,min(last,first+179))
                 spans.append(span)
                 if h["name"].casefold() in identifiers:
-                    named.add(span)
-            terms = set(re.findall(r"[a-z0-9]+",query.lower())) - STOP
+                    named[span] = h["name"]
+            terms = set(re.findall(r"[a-z0-9]+",expanded.lower())) - STOP
             with connect() as db:
                 fallback = keyword.source_windows(db,version,terms)
             documentation = terms & {"readme","install","configuration","package","dependencies","license"}
@@ -167,20 +169,34 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             if not body.selection and (file_id,start,end) in seen:
                 continue
             seen.add((file_id,start,end))
-            excerpt = source(repo, version, file_id, who, start, min(end, start+39))
+            excerpt = source(repo, version, file_id, who, start, end)
             raw = excerpt["snippet"].split("\n")
             if body.selection:
                 focus = 0
                 score = 0
             else:
                 matches = [len(code_terms(line) & anchors) + 3 * sum(bool(re.search(p, line)) for p in patterns) for line in raw]
-                focus = max(range(len(raw)), key=matches.__getitem__)
-                score = matches[focus] + (4 if (file_id,start,end) in named else 0)
+                if not documentation:
+                    for i,line in enumerate(raw):
+                        if matches[i] and re.search(r"\b(return|await|raise|throw|if)\b|\w+\s*\([^)]*\)|\w+\s*=(?!=)",line):
+                            matches[i] += 1
+                focus = max(range(len(raw)), key=lambda i: (matches[i], sum(matches[max(0,i-2):i+3])))
+                nearby = "\n".join(raw[max(0,focus-3):focus+7])
+                score = matches[focus] + len(code_terms(nearby) & anchors)
+                if not documentation and PurePosixPath(excerpt["path"]).suffix in {".py",".js",".ts",".tsx",".jsx",".mjs",".cjs"}:
+                    score += 2
+                    path = excerpt["path"].lower()
+                    if not anchors & {"test","fixture","sample","example","benchmark"} and re.search(
+                            r"(^|[./_\-])(tests?|spec|examples?|benchmarks?)([./_\-]|$)|\.d\.ts$",path):
+                        score -= 4
+                if (file_id,start,end) in named:
+                    score += 4
             first = min(max(0, focus - 3), max(0, len(raw) - 10))
             window = raw[first:first+10] if not body.selection else raw
-            candidates.append((score, file_id, start+first, window))
+            subject = None if body.selection else named.get((file_id,start,end))
+            candidates.append((score, file_id, start+first, window, subject))
         candidates.sort(key=lambda item: -item[0])
-        for _, file_id, start, window in candidates:
+        for _, file_id, start, window, subject in candidates:
             if len(sources) == 2:
                 break
             lines, used = [], 0
@@ -192,8 +208,13 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             if not lines or not any(s.strip() for s in lines):
                 continue
             clipped = source(repo, version, file_id, who, start, start+len(lines)-1)
-            if not any(s["file_id"] == file_id and s["start"] <= start and s["end"] >= clipped["end"] for s in sources):
-                sources.append({"file_id": file_id, **clipped})
+            if not any(s["file_id"] == file_id and
+                       max(0,min(s["end"],clipped["end"])-max(s["start"],start)+1) >= len(lines)*0.6
+                       for s in sources):
+                item = {"file_id": file_id, **clipped}
+                if subject:
+                    item["symbol"] = subject
+                sources.append(item)
                 budget -= used
         return sources
 
@@ -218,8 +239,15 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             in_progress[key] = body
         previous = prior[0] if prior else ""
         started = time.perf_counter()
+        facts = []
         try:
             sources = saved["sources"] if saved else await asyncio.to_thread(evidence,repo,version,who,body,previous)
+            if not saved and not body.selection:
+                def read(file_id,first,last):
+                    return {"file_id":file_id,**source(repo,version,file_id,who,first,last)}
+                facts = await asyncio.to_thread(python_facts.find,version,body.question,sources,read)
+                if facts:
+                    sources = [step["citation"] for step in facts]
         except BaseException:
             if not saved:
                 in_progress.pop(key,None)
@@ -233,8 +261,22 @@ def install(app, prefix, User, version_row, source, hybrid, permalink):
             else:
                 relevant = body.selection or addresses(body.question, sources) or (
                     previous and re.search(r"\b(it|that|this|those|they)\b",body.question,re.I) and addresses(previous,sources))
-                outcome = await generation.generate(body.question, sources[:1] if relevant else [], previous,
-                    lambda path,start,end: permalink(space["name"],sha,path,start,end))
+                def link(path, start, end):
+                    return permalink(space["name"],sha,path,start,end)
+                if facts:
+                    outcome = {"status":"answered","answer_kind":"explanation","steps":facts,
+                               "answer":"\n".join(s["text"] for s in facts),"latency_ms":0}
+                else:
+                    outcome = await generation.generate(body.question, sources if relevant else [], previous, link)
+                if outcome.get("answer_kind") == "extract":
+                    cite = outcome["citation"]
+                    with connect() as db:
+                        file = db.execute("SELECT source,language FROM files WHERE id=? AND version_id=?",
+                                          (cite["file_id"],version)).fetchone()
+                    steps = explanation.steps(file["source"],file["language"],cite,body.question,link)
+                    if steps:
+                        outcome.update(answer_kind="explanation",steps=steps,
+                                       answer="\n".join(step["text"] for step in steps))
                 result = {**outcome,"sources":sources,"retrieval_ms":retrieval_ms}
                 with connect(write=True) as db:
                     conversation(db,version,cid)

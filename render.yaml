@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: codemind-workspace
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.lock && npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    startCommand: python scripts/local.py
+    healthCheckPath: /health
+    envVars:
+      - key: VITE_TEMPORARY_WORKSPACE
+        value: "true"
+      - key: PYTHON_VERSION
+        value: 3.14.6
+      - key: NODE_VERSION
+        value: "22"

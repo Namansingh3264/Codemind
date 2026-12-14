@@ -71,7 +71,7 @@ function App() {
     return ()=>{current=false}
   },[user])
   async function act(f:()=>Promise<void>) {
-    setError(''); setBusy(true)
+    setError(''); setNotice(''); setBusy(true)
     try {await f()} catch (e) {setNotice('');setError(e instanceof Error ? e.message+' You can retry the request.' : 'Request failed. Please retry.')} finally {setBusy(false)}
   }
   async function open(repo:Repo) {
@@ -87,7 +87,7 @@ function App() {
         const job = await api(`/repositories/${result.repository_id}/jobs/${result.job_id}`)
         status = job.status
         if(status==='failed') {setNotice('Indexing failed. Submit the repository again to retry.');throw Error(job.error)}
-        setNotice(`${status} · ${job.progress} files inspected`)
+        setNotice(status==='queued'?'Waiting for the indexing worker…':`Indexing ${result.sha.slice(0,9)} · ${job.progress} files inspected`)
         if(status!=='ready') await new Promise(r=>setTimeout(r,650))
       }
     }
@@ -95,7 +95,9 @@ function App() {
     const list:Repo[] = await api('/repositories')
     setRepoState('ready'); setRepos(list); await open(list.find(x=>x.id===result.repository_id)!)
   }
-  return <><header><Brand/><span className="context">Local workspace</span>{user && <span className="account">{user}</span>}{user && <button disabled={busy} onClick={()=>act(async()=>{await api('/auth/logout',{});setUser('');setSelected(null);setVersions([]);setVersion(null);setRepos([]);setNotice('')})}>Sign out</button>}</header>
+  const temporary = import.meta.env.VITE_TEMPORARY_WORKSPACE === 'true'
+  return <><header><Brand/><span className="context">{temporary?'Temporary workspace':'Local workspace'}</span>{user && <span className="account">{user}</span>}{user && <button disabled={busy} onClick={()=>act(async()=>{await api('/auth/logout',{});setUser('');setSelected(null);setVersions([]);setVersion(null);setRepos([]);setNotice('')})}>Sign out</button>}</header>
+    {temporary&&<p className="status">This free Render workspace clears accounts and snapshots on restart. Chat provides retrieved source excerpts.</p>}
     {user && error && <p className="error" role="alert">{error}</p>}
     {!user ? <main key="auth" className="login"><section className="intro"><h1>Know your code.<br/><span>Follow the source.</span></h1>
       <p>Explore a repository, find definitions, and trace answers back to the lines that support them.</p><SourceMap/></section>
@@ -110,7 +112,7 @@ function App() {
       <form className="import add-form" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);act(async()=>{setNotice('Resolving branch…');await watch(await api('/repositories',{url:f.get('url'),branch:f.get('branch')||null}))})}}>
         <label>Public GitHub URL<input ref={urlInput} name="url" type="url" required placeholder="https://github.com/owner/repository"/></label>
         <label>Branch<input name="branch" placeholder="Default branch"/></label><button disabled={busy}>Import repository</button></form>
-      <p aria-live="polite" className="status">{notice}</p>
+      <div aria-live="polite" className="status">{busy&&notice&&<progress aria-label="Repository operation in progress"/>} {notice}</div>
       <h2 className="collection">Your repositories</h2>{repoState==='loading' && <p role="status">Loading repositories...</p>}{repoState==='ready' && !repos.length && <div className="empty"><h3>No repositories yet</h3><p>Import a public GitHub repository above to create your first searchable snapshot.</p></div>}<div className="repo-list">{repos.map(repo=>
         <RepoCard key={repo.id} repo={repo} selected={selected?.id===repo.id} busy={busy} onOpen={()=>act(()=>open(repo))}/>
       )}</div>

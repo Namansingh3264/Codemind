@@ -34,12 +34,16 @@ def main():
         raise SystemExit("The launcher did not acknowledge stop. Check the process on port 8000.")
     if not (ROOT / "frontend/dist/index.html").exists():
         raise SystemExit("Build the frontend first. See docs/PHASE1.md.")
+    hosted = bool(os.getenv("RENDER_EXTERNAL_HOSTNAME"))
+    host = "0.0.0.0" if hosted else "127.0.0.1"
+    port = int(os.environ["PORT"]) if hosted else 8000
     with socket.socket() as listener:
-        listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        listener.bind(("127.0.0.1",8000))
+        option = socket.SO_EXCLUSIVEADDRUSE if os.name == "nt" else socket.SO_REUSEADDR
+        listener.setsockopt(socket.SOL_SOCKET, option, 1)
+        listener.bind((host,port))
         signal.unlink(missing_ok=True)
         command.upgrade(Config(str(ROOT / "backend/alembic.ini")), "head")
-        server = uvicorn.Server(uvicorn.Config("app.main:app",host="127.0.0.1",port=8000,access_log=False))
+        server = uvicorn.Server(uvicorn.Config("app.main:app",host=host,port=port,access_log=False))
         worker = subprocess.Popen([sys.executable,"-m","app.worker"], cwd=ROOT / "backend",
                                   env=os.environ | {"CODEMIND_DATA_DIR":str(database().parent)})
         done = threading.Event()

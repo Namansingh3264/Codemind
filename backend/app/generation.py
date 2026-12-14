@@ -79,7 +79,13 @@ async def generate(question, sources, previous, make_link):
     metrics = {}
     try:
         lines, excerpts = [], []
-        for s in sources:
+        eligible = [s for s in sources if supported(question,s["snippet"])]
+        scoped = [s for s in eligible if s.get("symbol")]
+        caller_question = re.search(r"\b(call sites?|callers?|invokes?|calls?|references?)\b",question,re.I)
+        pool = eligible or sources
+        if scoped and not caller_question:
+            pool = scoped
+        for s in pool:
             numbered = []
             for offset, line in enumerate(s["snippet"].split("\n")):
                 if not line.strip():

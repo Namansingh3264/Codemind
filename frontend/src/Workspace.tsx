@@ -5,7 +5,7 @@ import {SymbolSearch} from './SymbolSearch'
 type Summary = {name:string,description:string,sha:string,branch:string,stars:number,files:number,symbols:number,
   languages:Record<string,number>,skipped:Record<string,number>,manifests:FileRow[],entrypoints:{key:string,file:FileRow}[],dependencies:string[],test_files:FileRow[]}
 type Turn = {request_id:string,question:string,status:string,answer_kind?:string,answer?:string,citation?:Source,reason?:string,
-  sources:Source[],latency_ms:number,retrieval_ms:number}
+  steps?:{text:string,citation:Source}[],sources:Source[],latency_ms:number,retrieval_ms:number}
 type Conversation = {id:number,title:string}
 const reasons:Record<string,string> = {
   model_unavailable:'The local Ollama server or model is unavailable.',
@@ -120,7 +120,11 @@ export function Workspace({base}:{base:string}) {
         <h3>Test files by filename</h3>{!info.test_files.length && <p>None indexed.</p>}{info.test_files.map(f=><button key={f.id} className="row" onClick={()=>inspect(f.id)}>{f.path}</button>)}</>:<p>Loading snapshot…</p>)}
       {tab==='Search'&&<SymbolSearch endpoint={'/api/v1'+base+'/symbols'} open={inspect}/>}
       {tab==='Chat'&&<><h2>Ask about this snapshot</h2>{turns.map(t=><article key={t.request_id}>
-        <h3>{t.question}</h3><p>{t.status==='answered'?(t.answer_kind==='extract'?'Model-selected source excerpt':t.answer):t.status==='insufficient_evidence'?'Insufficient evidence in the indexed source.':reasons[t.reason??'']??'Only retrieved sources are available.'}</p>
+        <h3>{t.question}</h3><p>{t.status==='answered'?(t.answer_kind==='explanation'?'Repository operations in source order':t.answer_kind==='extract'?'Source excerpt':t.answer):t.status==='insufficient_evidence'?'Insufficient evidence in the indexed source.':reasons[t.reason??'']??'Only retrieved sources are available.'}</p>
+        {t.steps&&<ol className="answer-steps">{t.steps.map(step=><li key={step.citation.github_url+step.text}>
+          <p>{step.text}</p>{link(step.citation)} <a href={step.citation.github_url} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <details><summary>Supporting code</summary><pre>{step.citation.snippet}</pre></details>
+        </li>)}</ol>}
         {t.answer_kind==='extract'&&<pre>{t.answer}</pre>}{t.citation&&link(t.citation)}<small>Retrieval {t.retrieval_ms} ms · Generation {t.latency_ms} ms</small>
         <button className="quiet" onClick={()=>setSources(t.sources)}>Show retrieved sources</button></article>)}
         <form onSubmit={e=>{e.preventDefault();void ask()}}>

@@ -100,6 +100,7 @@ def evaluate(cases,chat,generation_only=False):
                     response.raise_for_status()
                     turn=json.loads(response.text.splitlines()[-1])["turn"]
                     citations = turn["sources"]+([turn["citation"]] if "citation" in turn else [])
+                    citations.extend(step["citation"] for step in turn.get("steps", []))
                     with connect() as db:
                         for s in citations:
                             stored = db.execute("SELECT path,source FROM files WHERE id=? AND version_id=?",

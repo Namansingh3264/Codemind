@@ -141,3 +141,7 @@ header + .error { margin: 16px 5vw }
 .card-top .indexed { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #3d6357; padding: 2px 9px; border-radius: 100px }
 .indexed::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint) }
 .add-form:focus-within { border-color: #659c8a }
+.answer-steps { padding-inline-start: 1.5rem; overflow-wrap: anywhere }
+.answer-steps li { padding-bottom: .8rem }
+.answer-steps details { margin-block-start: .5rem }
+.status progress { width: 4rem; accent-color: var(--mint) }

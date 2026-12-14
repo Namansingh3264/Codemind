@@ -2,7 +2,7 @@
 import re
 from .filters import SymbolFilters
 
-REVISION = 2
+REVISION = 3
 WORDS = re.compile(r"\w+", re.UNICODE)
 BOUNDARY = re.compile(r"_+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
@@ -39,25 +39,14 @@ def rebuild(db, version):
     db.execute(f"CREATE VIRTUAL TABLE {windows} USING fts5(path,body,file_id UNINDEXED,first UNINDEXED,last UNINDEXED)")
     from .ingest import line_bytes
     for file in db.execute("SELECT id,path,source FROM files WHERE version_id=? ORDER BY path",(version,)):
-        # Index uncovered top-level statements, prose and parser fallbacks. Whole-file bytes remain canonical.
-        spans = db.execute("SELECT start_line,end_line FROM symbols WHERE file_id=? ORDER BY start_line",(file["id"],))
-        covered = [(r[0],r[1]) for r in spans]
-        upto = cursor = 0
-        pending = []
+        # Search inside long definitions and at call sites independently of symbol ranking.
         lines = line_bytes(file["source"])
-        for n, line in enumerate(lines,1):
-            while cursor < len(covered) and covered[cursor][0] <= n:
-                upto = max(upto,covered[cursor][1])
-                cursor += 1
-            if n > upto:
-                pending.append(line)
-            if pending and (n <= upto or len(pending)==16 or n==len(lines)):
-                last = n-1 if n<=upto else n
-                body = b"\n".join(pending).decode()
-                if body.strip():
-                    db.execute(f"INSERT INTO {windows} VALUES(?,?,?,?,?)",
-                               (file["path"],body,file["id"],last-len(pending)+1,last))
-                pending.clear()
+        for offset in range(0,len(lines),12):
+            part = lines[offset:offset+16]
+            body = b"\n".join(part).decode()
+            if body.strip():
+                db.execute(f"INSERT INTO {windows} VALUES(?,?,?,?,?)",
+                           (file["path"]," ".join(tokens(body)),file["id"],offset+1,offset+len(part)))
     db.execute("UPDATE versions SET keyword_revision=? WHERE id=?", (REVISION,version))
 
 
@@ -68,7 +57,7 @@ def source_windows(db,version,terms):
     table = f"source_windows_{int(version)}"
     expr = " OR ".join(f'"{w}"' for w in words)
     return [tuple(r) for r in db.execute(f"""SELECT file_id,first,last FROM {table}
-            WHERE {table} MATCH ? ORDER BY bm25({table},3,1),path,first LIMIT 2""",(expr,))]
+            WHERE {table} MATCH ? ORDER BY bm25({table},3,1),path,first LIMIT 8""",(expr,))]
 
 
 def excerpt(source, first_line, terms):

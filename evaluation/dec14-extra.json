@@ -1,0 +1,153 @@
+{
+  "dataset_sha256": "76aaa2c7c316e25184b5cdb967e8ec2329115d4dddeee75c53c24ddd6c82b966",
+  "summary": {},
+  "chat_outcomes": {
+    "answered": 2,
+    "insufficient_evidence": 1
+  },
+  "rows": [
+    {
+      "repo": "is-plain-obj",
+      "split": "held-out",
+      "question": "Where does runBenchmarks begin timing one input?",
+      "path": "benchmark.js",
+      "line": 9,
+      "symbol": "runBenchmarks",
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "This line defines the function runBenchmarks.\nCall runLoop with arguments (value).",
+        "citation": {
+          "file_id": 3,
+          "path": "benchmark.js",
+          "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+          "start": 5,
+          "end": 13,
+          "snippet": "const runBenchmarks = () => {\n\tfor (const value of values) {\n\t\tconst name = value instanceof Error ? String(Error) : inspect(value);\n\t\tconst paddedName = name.padEnd(50);\n\t\tconsole.time(paddedName);\n\t\trunLoop(value);\n\t\tconsole.timeEnd(paddedName);\n\t}\n};",
+          "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L5-L13",
+          "symbol": "runBenchmarks"
+        },
+        "answer_kind": "explanation",
+        "prompt_eval_count": 216,
+        "eval_count": 8,
+        "load_duration": 800738600,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2594.11,
+        "steps": [
+          {
+            "text": "This line defines the function runBenchmarks.",
+            "citation": {
+              "file_id": 3,
+              "path": "benchmark.js",
+              "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+              "start": 5,
+              "end": 5,
+              "snippet": "const runBenchmarks = () => {",
+              "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L5-L5",
+              "symbol": "runBenchmarks"
+            }
+          },
+          {
+            "text": "Call runLoop with arguments (value).",
+            "citation": {
+              "file_id": 3,
+              "path": "benchmark.js",
+              "sha": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+              "start": 10,
+              "end": 10,
+              "snippet": "\t\trunLoop(value);",
+              "github_url": "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/benchmark.js#L10-L10",
+              "symbol": "runBenchmarks"
+            }
+          }
+        ],
+        "retrieval_ms": 318.92
+      },
+      "source_ranges_checked": 5
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "When can resumeNext take an item off the queue?",
+      "path": "index.js",
+      "line": 21,
+      "symbol": "resumeNext",
+      "context_has_labeled_line": true,
+      "chat": {
+        "status": "answered",
+        "answer": "This line defines the function resumeNext.\nEnter this branch when (activeCount < concurrency && queue.size > 0).\nCall queue.dequeue().run with arguments ().",
+        "citation": {
+          "file_id": 23,
+          "path": "index.js",
+          "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+          "start": 19,
+          "end": 25,
+          "snippet": "\tconst resumeNext = () => {\n\t\t// Process the next queued function if we're under the concurrency limit\n\t\tif (activeCount < concurrency && queue.size > 0) {\n\t\t\tactiveCount++;\n\t\t\tqueue.dequeue().run();\n\t\t}\n\t};",
+          "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L19-L25",
+          "symbol": "resumeNext"
+        },
+        "answer_kind": "explanation",
+        "prompt_eval_count": 196,
+        "eval_count": 8,
+        "load_duration": 806798200,
+        "model": "qwen2.5-coder:0.5b",
+        "latency_ms": 2330.21,
+        "steps": [
+          {
+            "text": "This line defines the function resumeNext.",
+            "citation": {
+              "file_id": 23,
+              "path": "index.js",
+              "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+              "start": 19,
+              "end": 19,
+              "snippet": "\tconst resumeNext = () => {",
+              "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L19-L19",
+              "symbol": "resumeNext"
+            }
+          },
+          {
+            "text": "Enter this branch when (activeCount < concurrency && queue.size > 0).",
+            "citation": {
+              "file_id": 23,
+              "path": "index.js",
+              "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+              "start": 21,
+              "end": 21,
+              "snippet": "\t\tif (activeCount < concurrency && queue.size > 0) {",
+              "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L21-L21",
+              "symbol": "resumeNext"
+            }
+          },
+          {
+            "text": "Call queue.dequeue().run with arguments ().",
+            "citation": {
+              "file_id": 23,
+              "path": "index.js",
+              "sha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+              "start": 23,
+              "end": 23,
+              "snippet": "\t\t\tqueue.dequeue().run();",
+              "github_url": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L23-L23",
+              "symbol": "resumeNext"
+            }
+          }
+        ],
+        "retrieval_ms": 1524.93
+      },
+      "source_ranges_checked": 6
+    },
+    {
+      "repo": "p-limit",
+      "split": "held-out",
+      "question": "Which LDAP server authenticates employees?",
+      "unsupported": true,
+      "chat": {
+        "status": "insufficient_evidence",
+        "latency_ms": 0,
+        "retrieval_ms": 53.01
+      },
+      "source_ranges_checked": 2
+    }
+  ]
+}

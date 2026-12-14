@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import os
 import secrets
 import sqlite3
 import threading
@@ -32,7 +33,13 @@ async def lifespan(app):
 
 
 app = FastAPI(title="CodeMind Local", version="0.2", docs_url=None, redoc_url=None, lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1","localhost"])
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+hosts = ["127.0.0.1", "localhost"]
+origins = {"http://localhost:8000", "http://127.0.0.1:8000"}
+if render_host:
+    hosts.append(render_host)
+    origins = {"https://" + render_host}
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 P = "/api/v1"
 R = P + "/repositories/{repo}"
 V = R + "/versions/{version}"
@@ -46,7 +53,8 @@ throttle_lock = threading.Lock()
 async def local_requests(request: Request, call_next):
     started = time.perf_counter()
     if request.method not in ("GET","HEAD","OPTIONS"):
-        if request.headers.get("origin") not in (None, "http://localhost:8000", "http://127.0.0.1:8000"):
+        origin = request.headers.get("origin")
+        if origin is not None and origin not in origins:
             return JSONResponse({"detail":"Untrusted origin."}, status_code=403)
         if request.headers.get("X-CodeMind-Request") != "1":
             return JSONResponse({"detail":"Missing local request header."}, status_code=403)
@@ -92,7 +100,7 @@ def session(db, uid, response):
     token = secrets.token_urlsafe(32)
     db.execute("DELETE FROM sessions WHERE expires <= unixepoch()")
     db.execute("INSERT INTO sessions VALUES(?,?,unixepoch()+86400)",(digest(token),uid))
-    response.set_cookie(COOKIE, token, max_age=86400, httponly=True, samesite="strict",path="/")
+    response.set_cookie(COOKIE, token, max_age=86400, httponly=True, secure=bool(render_host), samesite="strict",path="/")
 
 
 def user(request: Request):

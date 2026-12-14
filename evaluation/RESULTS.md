@@ -1,4 +1,38 @@
-# Local evaluation · December 10, 2026
+# Local evaluation
+
+## December 14, 2026
+
+Ran the normal authenticated chat endpoint with the installed CPU Ollama model against restored SQLite copies of both labeled commits. The dataset, labels and support thresholds were retained. The sets were visible during development, including the cases marked held-out. The results measure these snapshots and prompts.
+
+| Measure | Original MVP | Previous release | Current run |
+|---|---:|---:|---:|
+| Frozen answerable questions with the target line retrieved | 19/24 | 21/24 | 21/24 |
+| Responses fully answering the frozen question with cited evidence | 8/24 | 12/24 | 12/24 |
+| Additional answerable questions fully answered | 0/2 | 2/2 | 1/2 |
+| Unsupported questions receiving an abstention, both sets | 7/7 | 7/7 | 7/7 |
+
+The frozen run produced 14 explanations and five excerpts. Ten explanations and two excerpts answered the question with relevant citations. Five answerable questions received abstentions. Five of the eight answerable frozen cases marked held-out were fully answered. Hybrid symbol recall@5 was 22/24 overall and 7/8 for that held-out subset. Returning the right symbol often left the decisive operation outside the model-selected excerpt.
+
+**Review by frozen case number.** Cases 2, 3, 5, 6, 8, 10, 12, 16, 17, 18, 26 and 27 answered the question. In case 17 the exact decrement and its enclosing cited excerpt show the decrement before the next call. Cases 9 and 25 missed the requested loop or wait operation. Cases 19 and 20 showed a nearby assignment or binding. Case 22 described queue clearing despite the getter appearing elsewhere in the retrieved text. Cases 21 and 23 quoted usage documentation where implementation was requested. Cases 1, 4, 7, 11 and 24 abstained despite retrieved evidence. In the extra set the queue condition was correct. The timer question identified the right function and described running the benchmark without identifying the timing call.
+
+All 108 frozen and 13 extra source ranges matched the stored text, SHA, path and URL. A separate reading of the 29 frozen and five extra explanation steps found a corresponding operation in each step's cited lines. This assesses the individual statements. The lower whole-answer score captures wrong operations and omissions. These are syntax-derived explanations without a free-form answer generator or independent blind grading. [Frozen turns and retrieval metrics](dec14-frozen.json), [extra turns](dec14-extra.json)
+
+| Local timing across all turns | Frozen median / p95 | Extra median / p95 |
+|---|---:|---:|
+| Retrieval | 64 / 89 ms | 319 / 1,525 ms |
+| Generation | 2,274 / 3,736 ms | 2,330 / 2,594 ms |
+| Retrieval plus generation | 2,342 / 3,810 ms | 2,913 / 3,855 ms |
+
+Timings include abstentions. They exclude client rendering, transport and turn persistence. The extra set contains only three turns.
+
+**Third repository.** A fresh public import of `postmanlabs/httpbin` at `2c4572bb82727dca9f9fe56b835d2232bc15d531` indexed 28 files and 300 symbols. Three illustrative questions exercised lexical search without ONNX weights. For the basic-auth question the final code traced the handler to its imported helper and the username/password comparison in 159 ms. For the Flask construction question it found a real module-level assignment in 106 ms. This establishes that the file constructs a Flask instance, without determining which instance serves the deployed application. The invoice-table question abstained in 78 ms. These prompts were used to diagnose and improve the Python implementation and do not constitute an unseen quality score. [Handler](https://github.com/postmanlabs/httpbin/blob/2c4572bb82727dca9f9fe56b835d2232bc15d531/httpbin/core.py#L1198), [credential comparison](https://github.com/postmanlabs/httpbin/blob/2c4572bb82727dca9f9fe56b835d2232bc15d531/httpbin/helpers.py#L725-L726), [Flask construction](https://github.com/postmanlabs/httpbin/blob/2c4572bb82727dca9f9fe56b835d2232bc15d531/httpbin/filters.py#L31)
+
+Reproduce from the project root with the installed Ollama runtime running:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation/run_mvp.py --chat --output .local/repeat-frozen.json
+.\.venv\Scripts\python.exe evaluation/run_mvp.py --generation-only --dataset evaluation/held-out-extra.json --output .local/repeat-extra.json
+```
 
 ## Deployment release
 

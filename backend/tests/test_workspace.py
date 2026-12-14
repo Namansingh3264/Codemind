@@ -186,3 +186,36 @@ def test_counter_direction_requires_matching_operation():
 
     assert not supported("Where is pendingCount decremented?", "pendingCount++;")
     assert supported("Where is pendingCount decremented?", "pendingCount--;")
+
+
+def test_steps_follow_real_syntax_and_pin_claims():
+    from app.explanation import steps
+    code = 'const note = "return token";\nfunction read(token) {\n  if (!token) { return null; }\n  return token;\n}'
+    cite = dict(path="api.js",file_id=4,sha="a"*40,start=1,end=5,snippet=code)
+    result = steps(code.encode(),"JavaScript",cite,"How does read handle a missing token?",
+                   lambda path,start,end:f"{path}#L{start}-L{end}")
+    assert any(s["text"]=="If (!token), return null." for s in result)
+    for step in result:
+        ref = step["citation"]
+        assert ref["snippet"]=="\n".join(code.splitlines()[ref["start"]-1:ref["end"]])
+        assert ref["github_url"]==f"api.js#L{ref['start']}-L{ref['end']}"
+    sliced = dict(cite,start=1,end=1,snippet=code.splitlines()[0])
+    assert all("statement returns" not in step["text"] for step in
+               steps(code.encode(),"JavaScript",sliced,"return token",lambda *_:"link"))
+
+
+def test_python_request_flow_cites_both_modules(account,monkeypatch):
+    monkeypatch.setattr(ingest,"fetch_archive",lambda *_:packed([
+        ("root/site/routes.py",b"from .accounts import accepts\n\ndef authorize(user):\n    return accepts(user)\n"),
+        ("root/site/accounts.py",b"def accepts(user):\n    return user.active and user.verified\n")]))
+    owner=account("flow@example.org")
+    base=publish(owner).removesuffix("/symbols")
+    cid=owner.post(base+"/conversations").json()["id"]
+    turn=events(owner.post(base+f"/conversations/{cid}/messages",json={
+        "question":"How does authorize check active and verified users?","request_id":str(uuid4())}))
+    assert turn["answer_kind"]=="explanation"
+    assert [s["citation"]["path"] for s in turn["steps"]]==["site/routes.py","site/accounts.py"]
+    for step in turn["steps"]:
+        ref=step["citation"]
+        fetched=owner.get(base+f"/files/{ref['file_id']}?start={ref['start']}&end={ref['end']}").json()
+        assert ref["snippet"]==fetched["snippet"] and ref["github_url"]==fetched["github_url"]

@@ -76,7 +76,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\serve-ollama.ps1
 
 Generation uses one CPU request at a time, a 1,024-token context, up to 128 output tokens and a 20-second deadline. Ollama listens on loopback with cloud features disabled. Its model directory is under `.local`. The app releases the model after each response. Two short excerpts are a practical limit for this setting.
 
-Chat displays **model-selected source excerpts**. Ollama selects a numbered line or abstains. CodeMind builds the excerpt and link from the indexed snapshot, preserving the complete candidate when it fits within ten lines. It discards unexpected model-authored fields. Identifier, term and operation checks can reject a verified quote when its contents offer too little evidence. Read accepted excerpts to check their relevance. Reliable free-form explanatory generation remains limited on this model. [Measured support review](evaluation/RESULTS.md#final-evidence-first-mvp)
+Chat streams the retrieved snippets first. For a direct Python constructor-location question, it can verify the assignment in a retrieved module. For a question about a named Python function, it can follow one explicit import to a small helper whose return expression matches the question. Each operation has a file and line link. These features inspect syntax and do not execute imported code.
+
+For other questions Ollama selects a numbered line or abstains. For an accepted excerpt, CodeMind parses the pinned file and describes recognizable operations in source order. Each step opens its own code range locally or on GitHub. Questions that yield an accepted excerpt without a matching syntax rule show the excerpt. An unavailable model leaves the sources available. These constrained descriptions can identify operations accurately while missing the behavior the question asks about. See the [answer review](evaluation/RESULTS.md).
 
 To repeat only the live cold/warm and unsupported checks on the existing demo account:
 
@@ -114,7 +116,7 @@ flowchart LR
   History --> Browser
 ```
 
-The indexing worker publishes immutable files and symbols. The API prepares missing vectors in batches on semantic access and caches them per repository, input hash and model revision. Chat reads up to ten hybrid candidates, favors exact symbol mentions, and assembles at most two bounded excerpts. Each turn streams evidence before invoking the model on the strongest candidate. Implementation signals help distinguish operations such as increment and decrement. Weakly supported model selections abstain.
+The indexing worker publishes immutable files and symbols. The API caches vectors per repository, input hash and model revision. Chat combines up to ten hybrid symbol hits with overlapping full-file BM25 windows. This lets a caller compete with the definition it references. The context builder inspects up to 180 lines per symbol, ranks smaller windows and streams up to two excerpts. Ollama sees the candidates that pass the lexical support check, or the retrieved set if none pass. Its final selection must pass the support check to appear as an answer.
 
 | Component | Implementation and engineering decision |
 |---|---|
@@ -135,7 +137,13 @@ The browser uses the same authenticated API as the regression tests. The machine
 
 **Portfolio description:** Built a Windows-native codebase explorer with commit-pinned GitHub ingestion, Tree-sitter symbol extraction, SQLite BM25, local ONNX hybrid search and optional cross-encoder reranking. Evaluated retrieval on 30 labeled cases across two repositories and verified source ranges through the browser and against SQLite.
 
-**Operating limits.** The demo serves one laptop over loopback. New GitHub imports need connectivity and are subject to anonymous rate limits. Secret detection is pattern-based. The small benchmark covers two JavaScript libraries. Real Ollama latency and reviewed answer quality are recorded in the evaluation report. Dependency graphs, private repositories, interview generation and multi-user hosting remain backlog items. [Blueprint and release gates](docs/BLUEPRINT.md)
+**Import limits.** Defaults are 25 MiB downloaded, 100 MiB expanded, 10,000 archive entries, 1,000 retained files and 256 KiB per file. The importer accepts public GitHub branches and resolves each to a commit before indexing. Symbol parsing covers Python, JavaScript and TypeScript, including JSX/TSX. Other retained text files support keyword lookup and line citations. GitHub rate limits and pattern-based file exclusions can limit coverage.
+
+## Render deployment
+
+Open [Deploy CodeMind on Render](https://render.com/deploy?repo=https://github.com/Namansingh3264/CodeMind) and select the existing repository's `main` branch. The root [render.yaml](render.yaml) builds the full frontend, migrates SQLite, and starts the API and indexing worker together on Render's assigned port. The app accepts the service hostname as its HTTPS origin and uses secure session cookies there.
+
+The free configuration is a temporary workspace. Accounts, imports and conversations can disappear on restart or idle spin-down. The build provisions neither ONNX weights nor an Ollama runtime. Search uses BM25. The syntax-backed Python paths run without a model. Other questions retain retrieved evidence when generation is unavailable. Keep durable snapshots and CPU inference in the local workspace. [Render free-service limits](https://render.com/docs/free)
 
 
 ## Configuration and troubleshooting

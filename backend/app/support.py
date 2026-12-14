@@ -38,6 +38,19 @@ def operation_patterns(question):
     return [pattern for intent, pattern in OPERATIONS if re.search(intent, question, re.I)]
 
 
+def retrieval_query(question):
+    """Add common implementation vocabulary while preserving the original question for validation."""
+    vocabulary = (
+        (r"\b(auth|authentication|sign.?in|login)\b", "authenticate session credentials"),
+        (r"\b(database|persistence|stored)\b", "database connection query insert"),
+        (r"\b(endpoint|route|request flow)\b", "router route handler request"),
+        (r"\b(dependencies|dependency)\b", "dependencies package requirements pyproject"),
+        (r"\b(architecture|entry.?point|startup)\b", "main app startup README"),
+    )
+    expansion = " ".join(words for pattern,words in vocabulary if re.search(pattern,question,re.I))
+    return (question + " " + expansion).strip()[:256]
+
+
 def supported(question, snippet):
     anchors = terms(question)
     overlap = anchors & terms(snippet)
@@ -46,7 +59,7 @@ def supported(question, snippet):
     if not overlap:
         return False
     # Explicit identifiers in a question carry more information than generic words.
-    names = re.findall(r"\b[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)+|\b[a-z]+[A-Z][\w$]*", question)
-    if names and not all(name.casefold() in snippet.casefold() for name in names):
+    names = re.findall(r"\b[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)+|\b[a-z]+[A-Z][\w$]*|\b[a-zA-Z]+_\w+", question)
+    if names and not all(re.search(r"(?<!\w)"+re.escape(name)+r"(?!\w)",snippet,re.I) for name in names):
         return False
     return len(overlap) >= min(2, len(anchors))
